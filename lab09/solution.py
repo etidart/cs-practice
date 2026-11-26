@@ -15,8 +15,8 @@ def vector_report(values):
 
 def change_vector(values):
     v = np.asarray(values, dtype=float).copy()
-    v[2:5] = 99
-    v[1::2] = -1
+    v[2:4] = 99
+    v[::2] = -1
     return v.tolist()
 
 def cap_above(values, limit):
@@ -24,5 +24,5 @@ def cap_above(values, limit):
     v[v > limit] = limit
     return v.tolist()
 
-def celcius_to_fahrenheit(values):
+def celsius_to_fahrenheit(values):
     return (np.asarray(values, dtype=float) * 9 / 5 + 32).tolist()
