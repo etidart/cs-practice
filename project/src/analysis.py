@@ -35,3 +35,27 @@ def answer_views_total(rows):
 def answer_top_category(rows):
     name, views = top_category(sum_by(rows, "category", "views"))
     return f"Самая просматриваемая категория: {name} ({fmt_int(views)} просмотров)"
+
+def answer_by_month(rows, month_names):
+    sums = sum_by(rows, "month", "views")
+    order = sorted(m for m in sums if m in month_names)
+    per_month = ", ".join(f"{month_names[m]} — {fmt_int(sums[m])}" for m in order)
+    return f"Просмотры по месяцам: {per_month}"
+
+def answer_group_compare(rows):
+    show = average([r for r in rows if r["category"] == "Шоу"], "views")
+    news = average([r for r in rows if r["category"] == "Новости и политика"], "views")
+    return f"Средние просмотры: «Шоу» — {fmt_int(show)}, «Новости и политика» — {fmt_int(news)}"
+
+def answer_engagement(rows):
+    return f"Среднее вовлечение (лайки + комментарии): {fmt_int(average(rows, 'engagement'))}"
+
+def build_answers(rows, month_names):
+    return [
+        answer_row_count(rows),
+        answer_views_total(rows),
+        answer_top_category(rows),
+        answer_by_month(rows, month_names),
+        answer_group_compare(rows),
+        answer_engagement(rows),
+    ]
